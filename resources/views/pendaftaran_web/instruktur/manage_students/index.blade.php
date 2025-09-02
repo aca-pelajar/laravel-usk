@@ -1,0 +1,54 @@
+@extends('pendaftaran_web.app')
+@section('content')
+
+    <div class="card">
+    <div class="card-header">
+      <div class="card-title">Manage Students</div>
+    </div>
+    <div class="card-body">
+      <div class="mt-2">
+        <a href="{{ url('create/student/instruktur') }}" class="btn btn-primary">Create</a>
+      </div>
+      <div class="mt-2 table table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Actions</th>
+              <th>Student Name</th>
+              <th>Email</th>
+              <th>Majore</th>
+              <th>Status</th>
+              <th>Choose Majore</th>
+            </tr>
+          </thead>
+          <tbody class="text-center">
+             @php
+              $no = 1;
+            @endphp
+            @foreach ($students as $i)
+            {{-- @if ($i->id_majore == Auth::user()->id_majore) --}}
+            <tr>
+              <td>{{ $no++ }}</td>
+              <td>
+                <a href="{{ route('edit.student.instruktur', $i->id)}}" class="btn btn-success">Edit</a>
+                <form action="{{ route('destroy.student.instruktur', $i->id)}}" method="post" onclick="return confirm('Yakin di delete ?')" style="display: inline">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+              </td>
+              <td>{{$i->nama_lengkap}}</td>
+              <td>{{$i->email}}</td>
+              <td>{{$i->kejuruan}}</td>
+              <td>{{$i->status}}</td>
+              <td>{{ $i->majoreName->majores_name}}</td>
+            </tr>
+            {{-- @endif --}}
+            @endforeach
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+@endsection
